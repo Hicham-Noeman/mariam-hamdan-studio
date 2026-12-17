@@ -622,7 +622,7 @@ html.loaded .contact-side { opacity: 1; translate: none; }
 .studio-line a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color .3s, color .3s; }
 .studio-line a:hover { color: var(--amber); border-color: var(--amber); }
 .calendar-frame { width: 100%; height: 620px; border: 0; border-radius: 2px; background: var(--ivory); }
-.form { display: grid; gap: 1.1rem; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 @media (max-width: 560px) { .form .row { grid-template-columns: 1fr; } }
 .field label, .field .q { display: block; font-size: .9rem; font-weight: 400; margin-bottom: .4rem; }
@@ -804,11 +804,28 @@ html[lang="ar"] .days small { letter-spacing: 0; font-size: .72rem; }
 .times label > span { display: grid; place-items: center; min-height: 3rem; padding: .5rem .6rem; border: 1px solid var(--hair); border-radius: 999px; background: var(--ivory); font-size: .86rem; text-align: center; line-height: 1.25; transition: background-color .3s, border-color .3s, color .3s; }
 .times input:checked + span { background: var(--espresso); border-color: var(--espresso); color: var(--ivory); }
 .choice input:focus-visible + span, .days input:focus-visible + span, .times input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* day -> time: the times of the chosen day come in one after another */
+.pick-hint { margin: 0 0 .6rem; font-size: .86rem; color: var(--taupe); }
+.time-field:not(.ready) .times { display: none; }
+.time-field.ready .pick-hint { color: var(--ink, inherit); }
+.time-field.ready .times label { animation: slot-in .5s var(--ease) both; }
+.time-field.ready .times label:nth-child(2) { animation-delay: .04s; } .time-field.ready .times label:nth-child(3) { animation-delay: .08s; }
+.time-field.ready .times label:nth-child(4) { animation-delay: .12s; } .time-field.ready .times label:nth-child(5) { animation-delay: .16s; }
+.time-field.ready .times label:nth-child(6) { animation-delay: .2s; } .time-field.ready .times label:nth-child(7) { animation-delay: .24s; }
+.time-field.ready .times label:nth-child(n+8) { animation-delay: .28s; }
+@keyframes slot-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .time-field.ready .times label { animation: none; } }
+.days[aria-invalid="true"] label > span, .times[aria-invalid="true"] label > span { border-color: #a2442c; }
+.times label > span { min-height: 2.75rem; }
 @media (max-width: 560px) {
-  .times { grid-template-columns: 1fr 1fr; }
+  .times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .form-foot .btn { width: 100%; padding: 0 1.1rem; gap: .5rem; white-space: nowrap; letter-spacing: .08em; font-size: .72rem; }
+  /* the form itself sends to WhatsApp: no floating bubble over the time buttons */
+  body:has([data-request]) .wa-float { display: none; }
   .days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .choice label > span { grid-template-columns: 1fr; grid-template-areas: "i" "b" "s"; justify-items: start; row-gap: .35rem; }
 }
+@media (max-width: 360px) { .form-foot .btn { letter-spacing: .03em; padding: 0 .8rem; } }
 
 /* ---------- cursor: material samples (site.js), only with a mouse or trackpad ---------- */
 html.has-swatch, html.has-swatch * { cursor: none !important; }

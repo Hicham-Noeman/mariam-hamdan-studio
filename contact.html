@@ -48,10 +48,6 @@
         <div class="booking-fallback" data-fallback hidden>
           <p class="fallback-note"><span data-icon="cal"></span><span data-t="contact.cal.soon">The calendar is being set up. Until then, leave your details and the time that suits you, and we'll confirm it on WhatsApp.</span></p>
           <form class="form" data-request novalidate>
-            <div class="row">
-              <div class="field"><label for="r-name" data-t="contact.f.name">Full name</label><input id="r-name" name="name" autocomplete="name" required><div class="err" data-t="contact.f.req">Please fill this in</div></div>
-              <div class="field"><label for="r-phone" data-t="contact.f.phone">Phone number</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required><div class="err" data-t="contact.f.req">Please fill this in</div></div>
-            </div>
             <div class="field"><span class="q" id="q-mode" data-t="contact.f.mode">Call or visit?</span>
               <div class="choice" role="radiogroup" aria-labelledby="q-mode">
                 <label><input type="radio" name="type" value="call" checked><span><span data-icon="phone"></span><b data-t="contact.f.call2">A call</b><small data-t="contact.f.call2.sub">Phone or video</small></span></label>
@@ -59,15 +55,15 @@
               </div>
             </div>
             <div class="field"><span class="q" id="q-day" data-t="contact.f.date">Preferred day</span>
-              <div class="days" role="radiogroup" aria-labelledby="q-day" data-days></div>
+              <div class="days" role="radiogroup" aria-labelledby="q-day" data-days></div><div class="err" data-t="contact.f.needday">Please choose a day</div>
             </div>
-            <div class="field"><span class="q" id="q-time" data-t="contact.f.time">Preferred time</span>
-              <div class="times" role="radiogroup" aria-labelledby="q-time">
-                <label><input type="radio" name="time" value="morning"><span data-t="contact.f.morning">Morning (9–12)</span></label>
-                <label><input type="radio" name="time" value="afternoon"><span data-t="contact.f.afternoon">Afternoon (12–4)</span></label>
-                <label><input type="radio" name="time" value="evening"><span data-t="contact.f.evening">Evening (4–7)</span></label>
-                <label><input type="radio" name="time" value="any" checked><span data-t="contact.f.any">Any time</span></label>
-              </div>
+            <div class="field time-field" data-time-field><span class="q" id="q-time" data-t="contact.f.time">Preferred time</span>
+              <p class="pick-hint" data-time-hint data-t="contact.f.pickday">Choose a day first, then its free times appear here.</p>
+              <div class="times" role="radiogroup" aria-labelledby="q-time" data-times></div><div class="err" data-t="contact.f.needtime">Please choose a time</div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="r-name" data-t="contact.f.name">Full name</label><input id="r-name" name="name" autocomplete="name" required><div class="err" data-t="contact.f.req">Please fill this in</div></div>
+              <div class="field"><label for="r-phone" data-t="contact.f.phone">Phone number</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required><div class="err" data-t="contact.f.req">Please fill this in</div></div>
             </div>
             <div class="field"><label for="r-about" data-t="contact.f.about">Tell us about your project</label><textarea id="r-about" name="about" data-t-attr="placeholder:contact.f.about.ph" placeholder="Type of space, rough size, when you'd like to start…"></textarea></div>
             <div class="form-foot"><button class="btn btn-solid" type="submit"><span data-icon="wa"></span><span data-t="contact.f.send">Send request via WhatsApp</span></button><p class="form-note" data-t="contact.f.note">WhatsApp opens with your message ready. Press send there.</p></div>

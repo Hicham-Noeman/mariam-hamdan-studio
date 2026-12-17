@@ -26,6 +26,11 @@ export const SITE = {
   // Empty = the page offers WhatsApp and the call request instead.
   calendarUrl: "",
 
+  // Until a calendar is connected, the Contact form offers these meeting times (Lebanon time).
+  // Day numbers: 1 Monday ... 6 Saturday (0 Sunday is closed). Each day: first and last start time.
+  hours: { 1: ["10:00", "17:00"], 2: ["10:00", "17:00"], 3: ["10:00", "17:00"], 4: ["10:00", "17:00"], 5: ["10:00", "17:00"], 6: ["10:00", "13:00"] },
+  slotMinutes: 60,
+
   // Where the studio is based and works today.
   base: { en: "Lebanon", ar: "لبنان", city: { en: "Tripoli", ar: "طرابلس" } },
 
