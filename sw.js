@@ -5,7 +5,7 @@
 // - Photos, icons and fonts are then served from the device; pages, styles and scripts are refreshed
 //   from the server when there is a connection and served from the device when there is none.
 // After replacing photos or icons under the same names, raise VERSION so visitors get the new files.
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC = `mh-static-${VERSION}`;
 const MEDIA = `mh-media-${VERSION}`;
 const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
@@ -22,8 +22,19 @@ const CORE = [
   "assets/icons/social/facebook-f.svg", "assets/icons/social/linkedin-in.svg",
 ];
 
+/** Cloudflare sends about.html on to /about. Chrome will not show a stored page that came from a redirect,
+    so pages are kept as plain copies of what the redirect led to. */
+const plain = async (res) => (res && res.redirected
+  ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
+  : res);
+const fetchPlain = async (req, opts) => plain(await fetch(req, opts));
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(STATIC).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(STATIC);
+    await Promise.all(CORE.map(async (u) => { try { const res = await fetchPlain(u, { cache: "reload" }); if (res.ok) await c.put(u, res); } catch { /* next visit */ } }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (e) => {
@@ -41,7 +52,7 @@ const isMedia = (url, req) =>
 async function cacheFirst(req) {
   const hit = await caches.match(req, { ignoreSearch: true });
   if (hit) return hit;
-  const res = await fetch(req);
+  const res = await fetchPlain(req);
   if (res.ok || res.type === "opaque") (await caches.open(MEDIA)).put(req, res.clone());
   return res;
 }
@@ -49,11 +60,11 @@ async function cacheFirst(req) {
 /** Pages, styles and scripts: fresh from the server, the stored copy when offline. */
 async function networkFirst(req) {
   try {
-    const res = await fetch(req);
+    const res = await fetchPlain(req);
     if (res.ok || res.type === "opaque") (await caches.open(STATIC)).put(req, res.clone()); // opaque: the Google Fonts stylesheet
     return res;
   } catch {
-    const hit = await caches.match(req, { ignoreSearch: true });
+    const hit = await plain(await caches.match(req, { ignoreSearch: true }));
     if (hit) return hit;
     if (req.mode === "navigate") return (await caches.match("404.html")) || Response.error();
     return Response.error();
@@ -62,8 +73,8 @@ async function networkFirst(req) {
 
 /** Served at once from the device, then quietly refreshed for next time (used online, not on localhost). */
 async function staleWhileRevalidate(req, e) {
-  const hit = await caches.match(req, { ignoreSearch: req.mode !== "navigate" });
-  const fresh = fetch(req).then(async (res) => { if (res.ok) await (await caches.open(STATIC)).put(req, res.clone()); return res; }).catch(() => null);
+  const hit = await plain(await caches.match(req, { ignoreSearch: req.mode !== "navigate" }));
+  const fresh = fetchPlain(req).then(async (res) => { if (res.ok) await (await caches.open(STATIC)).put(req, res.clone()); return res; }).catch(() => null);
   if (hit) { e.waitUntil(fresh); return hit; }
   return (await fresh) || networkFirst(req);
 }
@@ -96,7 +107,7 @@ async function warm(urls) {
   const worker = async () => {
     for (let url; (url = todo.shift()); ) {
       try {
-        const res = await fetch(url.href, { priority: "low" });
+        const res = await fetchPlain(url.href, { priority: "low" });
         if (res.ok) await (isMedia(url, { destination: "" }) ? media : stat).put(url.href, res);
       } catch { /* offline or gone: try again next visit */ }
     }
