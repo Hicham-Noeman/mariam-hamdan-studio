@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mariamhamdan.dpdns.org/sitemap.xml
+Sitemap: https://mariam-hamdan.pages.dev/sitemap.xml
