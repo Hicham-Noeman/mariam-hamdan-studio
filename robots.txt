@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hicham-noeman.dev/mariam-hamdan-studio/sitemap.xml
+Sitemap: https://mariamhamdan.dpdns.org/sitemap.xml
