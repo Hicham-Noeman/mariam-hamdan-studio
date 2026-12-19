@@ -54,6 +54,10 @@ function translate() {
   const dd = document.querySelector("meta[name='description-ar']"); if (dd) document.querySelector("meta[name='description']")?.setAttribute("content", dd.content);
 }
 
+/* ---------- the logo lockup: the monogram drawn from the logo file, the name and descriptor as live text
+   (Cormorant + Jost, as in the logo), so "Design Studio" stays sharp and readable at header size ---------- */
+const lockup = (lazy = false) => `<img class="lockup-mark" src="assets/img/MH-monogram-ivory.svg" alt="" width="420" height="774"${lazy ? ' loading="lazy"' : ""}><span class="lockup-text"><span class="lockup-name">Mariam Hamdan</span><span class="lockup-desc">Design Studio</span></span>`;
+
 /* ---------- header ---------- */
 const page = document.body.dataset.page;
 const NAV = [["index.html", "home"], ["about.html", "about"], ["services.html", "services"], ["courses.html", "courses"], ["projects.html", "projects"], ["contact.html", "contact"]];
@@ -63,7 +67,7 @@ function header() {
   el.className = "site-header";
   el.innerHTML = `
     <div class="container">
-      <a class="brand" href="index.html" aria-label="Mariam Hamdan Design Studio, ${t("nav.home")}"><img src="assets/img/MH-logo-horizontal-ivory.svg" alt="Mariam Hamdan Design Studio" width="148" height="46"></a>
+      <a class="brand" href="index.html" aria-label="Mariam Hamdan Design Studio, ${t("nav.home")}">${lockup()}</a>
       <nav class="nav" id="nav" aria-label="Main">
         ${NAV.map(([href, key], i) => `<a href="${href}" style="--i:${i}"${page === key ? ' aria-current="page"' : ""}><span class="nav-num">${n(i + 1, 2)}</span>${t("nav." + key)}</a>`).join("")}
       </nav>
@@ -110,7 +114,7 @@ function footer() {
   el.innerHTML = `
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><img src="assets/img/MH-logo-horizontal-ivory.svg" alt="Mariam Hamdan Design Studio" width="180" height="56" loading="lazy"><p>${t("footer.line")}</p></div>
+        <div class="footer-brand"><span class="lockup lockup-lg">${lockup(true)}</span><p>${t("footer.line")}</p></div>
         <div class="footer-contact"><h4>${t("footer.contact")}</h4><ul>
           <li><a href="tel:${SITE.phone.replace(/\s/g, "")}"><span class="ltr">${SITE.phone}</span></a></li>
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
