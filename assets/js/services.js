@@ -1,7 +1,7 @@
 // Services: one section per service (from config.js) and a sticky index: pills on wide screens,
 // a "current service / All 6" picker on phones and tablets. On phones the details fold behind a button.
 import { SERVICES } from "./config.js";
-import { t, L, esc, n, ICON, waLink, reveals, reduced } from "./site.js";
+import { t, L, esc, n, ICON, waLink, reveals, reduced, anchorOffset } from "./site.js";
 import { src, srcSm } from "./cards.js";
 
 const nav = document.querySelector("[data-svc-nav]");
@@ -11,7 +11,7 @@ nav.innerHTML = SERVICES.map((s, i) => `<a href="#${esc(s.id)}" data-for="${esc(
 
 wrap.innerHTML = SERVICES.map((s, i) => {
   const x = L(s);
-  return `<section class="svc ${i % 2 ? "svc-flip" : ""} ${i % 2 ? "section-paper" : "on-light"}" id="${esc(s.id)}">
+  return `<section class="svc ${i % 2 ? "svc-flip" : ""} ${i % 2 ? "section-dark" : "on-light"}" id="${esc(s.id)}">
     <div class="container svc-grid">
       <div class="svc-media">
         <div class="svc-arch mask-img"><img data-parallax="0.08" src="${esc(srcSm(s.photo))}" srcset="${esc(srcSm(s.photo))} 800w, ${esc(src(s.photo))} 1600w" sizes="(max-width: 900px) 100vw, 42vw" alt="" loading="lazy"></div>
@@ -91,4 +91,7 @@ for (const btn of wrap.querySelectorAll(".svc-more")) {
 
 reveals();
 // arriving from Home with #service: jump to it once the sections exist
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if (location.hash) {
+  const el = document.getElementById(location.hash.slice(1));
+  if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - anchorOffset(el));
+}

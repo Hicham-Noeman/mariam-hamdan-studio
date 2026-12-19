@@ -8,11 +8,11 @@ export const srcSm = (p) => (p.includes("/") ? p : photoSm(p));
 export const placeName = (key, short = false) => { const l = SITE.locations[key]; return l ? L(short && l.short ? l.short : l) : ""; };
 export const slugFor = (key) => (key === "lb" ? "lebanon" : key === "ae" ? "uae" : key);
 
-/** A project card with its cover photo; opens the viewer in the Gallery or links to it elsewhere. */
+/** A project card with its cover photo; opens the viewer on Projects or links to it elsewhere. */
 export function projectCard(p, i, { link = false } = {}) {
   const x = L(p), cover = p.photos?.[0];
   const tag = link ? "a" : "button";
-  const attrs = link ? `href="gallery.html#${esc(p.id)}"` : `type="button"`;
+  const attrs = link ? `href="projects.html#${esc(p.id)}"` : `type="button"`;
   return `<${tag} class="project ${p.size ? "is-" + p.size : ""}" ${attrs} data-project="${esc(p.id)}" data-loc="${esc(p.location)}" style="--i:${i}">
     <span class="frame">
       ${cover ? `<img src="${esc(srcSm(cover))}" srcset="${esc(srcSm(cover))} 800w, ${esc(src(cover))} 1600w" sizes="(max-width: 700px) 100vw, 40vw" alt="${esc(x.title)}" loading="lazy">` : ""}

@@ -2,7 +2,7 @@
 // data-t-attr="placeholder:key, aria-label:key" does the same for attributes.
 export const AR = {
   // header / footer
-  "nav.home": "الرئيسية", "nav.about": "من نحن", "nav.services": "الخدمات", "nav.gallery": "المعرض", "nav.contact": "تواصل معنا",
+  "nav.home": "الرئيسية", "nav.about": "من نحن", "nav.services": "الخدمات", "nav.projects": "المشاريع", "nav.contact": "تواصل معنا",
   "cta.book": "احجز موعداً", "cta.call": "اطلب اتصالاً", "cta.wa": "راسلنا على واتساب",
   "menu": "القائمة", "lang.label": "اللغة", "skip": "انتقل إلى المحتوى",
   "preview": "معاينة: النصوص والصور هنا أمثلة، وستُستبدل بمحتواكم.",
@@ -27,7 +27,7 @@ export const AR = {
   "home.badge": "استوديو في لبنان", "home.badge.b": "طرابلس",
   "home.work.label": "مختارات من أعمالنا",
   "home.work.title": "غرف تشعر فيها <em>بالبيت</em>.",
-  "home.work.all": "المعرض كاملاً",
+  "home.work.all": "كل المشاريع",
   "home.services.label": "الخدمات",
   "home.services.title": "ما الذي يمكننا <em>تصميمه</em> لك.",
   "home.services.all": "كل الخدمات بالتفصيل",
@@ -98,7 +98,7 @@ export const AR = {
   "faq.a6": "الاستشارة خلال أسبوع، والتنسيق من ٤ إلى ١٠ أسابيع، والمشروع المتكامل عادة من ٤ إلى ٩ أشهر حسب المساحة والتنفيذ.",
 
   // gallery
-  "gallery.eyebrow": "المعرض",
+  "gallery.eyebrow": "المشاريع",
   "gallery.title": "بيوت ومساحات <em>أعطيناها الحياة</em>.",
   "gallery.lead": "مشاريع من استوديونا في لبنان ومن سنوات عملنا في الإمارات. افتح مشروعاً لتتجوّل في غرفه.",
   "gallery.all": "الكل",
@@ -143,11 +143,32 @@ export const AR = {
   "nf.title": "هذه الصفحة <em>غير موجودة</em>.",
   "nf.text": "ربما نُقلت أو أن الرابط غير صحيح.",
   "nf.home": "العودة إلى الرئيسية",
+
+  // courses
+  "nav.courses": "الدورات",
+  "courses.eyebrow": "الدورات",
+  "courses.title": "تعلّم أن تصمّم المساحات <em>بهدوء ووعي</em>.",
+  "courses.lead": "دورات صغيرة وعملية تقدّمها مريم في طرابلس وعبر الإنترنت. اختر البرنامج الكامل، أو دورة واحدة، أو دروساً خاصة.",
+  "courses.tabs": "طرق التعلّم",
+  "courses.tab.package": "البرنامج الكامل", "courses.tab.single": "حسب الدورة", "courses.tab.private": "دروس خاصة",
+  "courses.weeks": "{n} أسابيع", "courses.weeksMany": "{n} أسبوعاً", "courses.weeks1": "أسبوع واحد", "courses.weeks2": "أسبوعان",
+  "courses.starts": "يبدأ", "courses.duration": "المدة", "courses.seats": "المقاعد", "courses.seatsN": "{n} مقعداً كحدّ أقصى", "courses.seatsFew": "{n} مقاعد كحدّ أقصى",
+  "courses.fee": "الرسوم", "courses.ondemand": "المواعيد عند الطلب",
+  "courses.learn": "ما ستتعلّمه", "courses.incl": "يشمل البرنامج", "courses.plus": "وأيضاً",
+  "courses.separately": "بدلاً من {x} عند أخذ الدورات منفصلة",
+  "courses.save": "وفّر {x}",
+  "courses.register": "سجّل على واتساب", "courses.ask": "اسأل عن الدورة",
+  "courses.msg": "أودّ التسجيل في: ",
+  "courses.private.from": "ابتداءً من", "courses.private.hour": "للساعة",
+  "courses.private.request": "اطلب دروساً خاصة", "courses.private.msg": "أودّ ترتيب دروس خاصة.",
+  "courses.cta.title": "لست متأكداً من أين <em>تبدأ</em>؟",
+  "courses.cta.text": "أخبرنا بخبرتك وما تريد تعلّمه، ونقترح عليك الدورة أو البرنامج المناسب.",
+  "courses.cta.msg": "أودّ معرفة الدورة الأنسب لي.",
 };
 
 // English texts that are built in JavaScript (pages carry their own English in the HTML).
 export const EN = {
-  "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.gallery": "Gallery", "nav.contact": "Contact",
+  "nav.home": "Home", "nav.about": "About", "nav.services": "Services", "nav.projects": "Projects", "nav.contact": "Contact",
   "cta.book": "Book a meeting", "cta.call": "Request a call", "cta.wa": "Message on WhatsApp",
   "menu": "Menu", "lang.label": "Language", "skip": "Skip to content",
   "preview": "Preview: the texts and photos here are samples and will be replaced with your own.",
@@ -199,4 +220,17 @@ export const EN = {
   "contact.f.name": "Name", "contact.f.phone": "Phone", "contact.f.type": "Meeting", "contact.f.date": "Preferred day", "contact.f.anyday": "Any day",
   "contact.f.time": "Preferred time", "contact.f.where": "Project location", "contact.f.about": "About the project",
   "contact.by.appt": "By appointment",
+  "nav.courses": "Courses",
+  "courses.tab.package": "Package", "courses.tab.single": "By course", "courses.tab.private": "Private",
+  "courses.weeks": "{n} weeks", "courses.weeksMany": "{n} weeks", "courses.seatsFew": "{n} seats max", "courses.weeks1": "1 week", "courses.weeks2": "2 weeks",
+  "courses.starts": "Starts", "courses.duration": "Duration", "courses.seats": "Seats", "courses.seatsN": "{n} seats max",
+  "courses.fee": "Fee", "courses.ondemand": "Dates on request",
+  "courses.learn": "What you'll learn", "courses.incl": "The programme includes", "courses.plus": "Plus",
+  "courses.separately": "instead of {x} for the courses taken separately",
+  "courses.save": "Save {x}",
+  "courses.register": "Register on WhatsApp", "courses.ask": "Ask about this course",
+  "courses.msg": "I'd like to register for: ",
+  "courses.private.from": "From", "courses.private.hour": "per hour",
+  "courses.cta.msg": "I'd like to know which course suits me.",
+  "courses.private.request": "Request private lessons", "courses.private.msg": "I'd like to arrange private lessons.",
 };

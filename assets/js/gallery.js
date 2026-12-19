@@ -1,6 +1,6 @@
-// Gallery: projects from config.js as large chapters, filtered by place (All / Lebanon / UAE),
-// each opening a full viewer with its photos. The address follows the filter (gallery.html#lebanon, #uae)
-// and can open a project directly (gallery.html#achrafieh-apartment, linked from Home).
+// Projects page: projects from config.js as large chapters, filtered by place (All / Lebanon / UAE),
+// each opening a full viewer with its photos. The address follows the filter (projects.html#lebanon, #uae)
+// and can open a project directly (projects.html#achrafieh-apartment, linked from Home).
 import { SITE, PROJECTS } from "./config.js";
 import { t, L, esc, n, waLink, ICON, reveals, isAr, reduced } from "./site.js";
 import { placeName, slugFor, src, srcSm } from "./cards.js";

@@ -1,23 +1,23 @@
 // Service worker: keeps the site on the visitor's device so pages and photos open at once.
 // - On the first visit it stores the pages, styles, scripts and logos (CORE below).
 // - Right after, the page asks it to fetch every photo and page in the background (see warm() in
-//   assets/js/site.js), so the Gallery and the other pages are already there when the visitor goes to them.
+//   assets/js/site.js), so the Projects page and the others are already there when the visitor goes to them.
 // - Photos, icons and fonts are then served from the device; pages, styles and scripts are refreshed
 //   from the server when there is a connection and served from the device when there is none.
 // After replacing photos or icons under the same names, raise VERSION so visitors get the new files.
-const VERSION = "v3";
+const VERSION = "v9";
 const STATIC = `mh-static-${VERSION}`;
 const MEDIA = `mh-media-${VERSION}`;
 const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 
 const CORE = [
-  "./", "index.html", "about.html", "services.html", "gallery.html", "contact.html", "404.html",
+  "./", "index.html", "about.html", "services.html", "courses.html", "projects.html", "contact.html", "404.html",
   "assets/css/site.css",
   "assets/js/site.js", "assets/js/config.js", "assets/js/i18n.js", "assets/js/wa-float.js", "assets/js/cards.js",
-  "assets/js/home.js", "assets/js/services.js", "assets/js/gallery.js", "assets/js/contact.js",
+  "assets/js/home.js", "assets/js/services.js", "assets/js/courses.js", "assets/js/gallery.js", "assets/js/contact.js",
   "assets/img/MH-logo-horizontal-ivory.svg", "assets/img/MH-logo-horizontal-espresso.svg",
-  "assets/img/MH-monogram-ivory.svg", "assets/img/MH-monogram-espresso.svg",
-  "assets/img/MH-pattern-arcade-espresso-overlay.svg", "assets/img/MH-pattern-fluted-ivory-overlay.svg", "assets/img/MH-pattern-lattice-ivory-overlay.svg",
+  "assets/img/MH-monogram-ivory.svg", "assets/img/MH-monogram-espresso.svg", "assets/img/MH-logo-stacked-ivory.svg",
+  "assets/img/MH-pattern-lattice-espresso-overlay.svg", "assets/img/MH-pattern-fluted-ivory-overlay.svg", "assets/img/MH-pattern-lattice-ivory-overlay.svg",
   "assets/icons/MH-favicon.svg", "assets/icons/social/whatsapp.svg", "assets/icons/social/instagram.svg",
   "assets/icons/social/facebook-f.svg", "assets/icons/social/linkedin-in.svg",
 ];

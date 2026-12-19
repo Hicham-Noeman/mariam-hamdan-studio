@@ -56,7 +56,7 @@ function translate() {
 
 /* ---------- header ---------- */
 const page = document.body.dataset.page;
-const NAV = [["index.html", "home"], ["about.html", "about"], ["services.html", "services"], ["gallery.html", "gallery"], ["contact.html", "contact"]];
+const NAV = [["index.html", "home"], ["about.html", "about"], ["services.html", "services"], ["courses.html", "courses"], ["projects.html", "projects"], ["contact.html", "contact"]];
 function header() {
   const el = document.querySelector("[data-header]");
   if (!el) return;
@@ -248,12 +248,12 @@ function hideLoader() {
 }
 function runLoader() {
   const first = !root.classList.contains("returning") && !root.classList.contains("sweep-in");
-  // the first visit lets the arch draw and the name appear; later pages only open the doors
+  // the first visit waits for the page to load (at least 2.3s); later pages play a shorter opening
   const start = performance.now();
   if (!first) {
-    // later pages don't wait for every photo and font. Between pages the full logo stays for 1s so it
-    // can be read; a language change has no logo (the sweep panel covers it), so it opens straight away.
-    const hold = reduced ? 0 : root.classList.contains("sweep-in") ? 180 : 1000;
+    // later pages don't wait for every photo and font. Between pages the logo rises and the amber line
+    // runs, as on the first visit but quicker; a language change has no logo (the sweep panel covers it).
+    const hold = reduced ? 0 : root.classList.contains("sweep-in") ? 180 : 1600;
     setTimeout(hideLoader, hold);
     return;
   }
@@ -276,6 +276,12 @@ const topOffset = () => {
   const bar = document.querySelector(".svc-nav");
   if (bar) h += bar.offsetHeight;
   return h + 16;
+};
+/** Where an anchor should land: a service section skips most of its top padding so its title sits just under the bar. */
+export const anchorOffset = (el) => {
+  if (!el?.matches?.(".svc")) return topOffset();
+  const pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
+  return topOffset() - Math.max(0, pad - 40);
 };
 let scrollRun = 0;
 /** Glides the page to an element with an eased curve; a wheel or touch stops it. */
@@ -338,7 +344,7 @@ function transitions() {
       e.preventDefault();
       document.body.classList.remove("menu-open");
       history.replaceState(null, "", url.hash);
-      smoothTo(target, { done: () => { if (target === document.getElementById("main")) target.focus?.({ preventScroll: true }); } });
+      smoothTo(target, { offset: anchorOffset(target), done: () => { if (target === document.getElementById("main")) target.focus?.({ preventScroll: true }); } });
       return;
     }
     e.preventDefault();
@@ -405,7 +411,7 @@ function swatchCursor() {
       }
     }
   } catch {}
-  // the gallery viewer sits above the page: the cursor moves into it while it is open
+  // the project viewer sits above the page: the cursor moves into it while it is open
   for (const d of document.querySelectorAll("dialog")) {
     new MutationObserver(() => (d.open ? d : document.body).append(el)).observe(d, { attributes: true, attributeFilter: ["open"] });
   }
@@ -485,13 +491,13 @@ function rail() {
 }
 
 /* ---------- keep the site on the device (sw.js) and download the rest in the background ---------- */
-const PAGES = ["index.html", "about.html", "services.html", "gallery.html", "contact.html"];
+const PAGES = ["index.html", "about.html", "services.html", "courses.html", "projects.html", "contact.html"];
 function offline() {
   if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
   navigator.serviceWorker.register(new URL("sw.js", SITE_ROOT), { scope: new URL(SITE_ROOT).pathname }).catch(() => {});
   const c = navigator.connection;
   if (c?.saveData || /(^|-)2g$/.test(c?.effectiveType || "")) return; // the visitor asked to save data
-  // once this page is open and quiet: every photo in the gallery and services, and every image on the other pages
+  // once this page is open and quiet: every photo in the projects and services, and every image on the other pages
   onOpen(() => (window.requestIdleCallback || setTimeout)(async () => {
     const urls = new Set();
     const add = (p) => urls.add(new URL(p, SITE_ROOT).href);

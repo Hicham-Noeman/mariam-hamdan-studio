@@ -176,9 +176,9 @@ export const SERVICES = [
   },
 ];
 
-// Projects in the Gallery. location: "lb" or "ae" (see locations above).
+// Projects on the Projects page. location: "lb" or "ae" (see locations above).
 // photos: names from assets/img/photos (see photo() above) or full paths. The first one is the cover.
-// size: "tall" or "wide" changes the card's shape in the gallery grid.
+// size: "tall" or "wide" changes the card's shape on the Projects page.
 export const PROJECTS = [
   {
     id: "mina-apartment", location: "lb", year: 2025, featured: true, size: "tall",
@@ -217,3 +217,51 @@ export const PROJECTS = [
     photos: ["arch-lounge", "boutique", "warm-bedroom"],
   },
 ];
+
+// Courses page: the full programme (package), the single courses, and private lessons.
+// DRAFT: only "Interior Design Foundations" (6 weeks, $450, 12 seats, 1 Feb 2027) comes from the studio's
+// registrations sheet. Replace the other courses, dates and fees with the real ones before relying on them.
+// Fees are in USD. start: "YYYY-MM-DD" (empty = "dates on request"). photo: a name from assets/img/photos.
+export const COURSES = {
+  list: [
+    {
+      id: "foundations", weeks: 6, start: "2027-02-01", fee: 450, seats: 12, photo: "timber-entry",
+      en: { title: "Interior Design Foundations", text: "Where every project begins: how to read a space, the principles of proportion and balance, and how to turn a brief into a clear concept.", topics: ["Reading a space and its light", "Proportion, scale and balance", "From brief to concept board", "Your first room scheme"] },
+      ar: { title: "أساسيات التصميم الداخلي", text: "من هنا يبدأ كل مشروع: كيف تقرأ المساحة، ومبادئ النِّسب والتوازن، وكيف تحوّل المتطلبات إلى فكرة واضحة.", topics: ["قراءة المساحة وضوئها", "النِّسب والمقياس والتوازن", "من المتطلبات إلى لوحة الفكرة", "مخططك الأول لغرفة"] },
+    },
+    {
+      id: "colour-materials", weeks: 3, start: "2027-03-22", fee: 250, seats: 12, photo: "cream-living",
+      en: { title: "Colour & Materials", text: "Build calm, layered palettes and choose wood, stone, plaster and fabric that age beautifully together.", topics: ["Warm and cool palettes", "Natural materials and finishes", "Building a material board", "Working with suppliers"] },
+      ar: { title: "الألوان والمواد", text: "ابنِ لوحات ألوان هادئة ومتدرّجة، واختر الخشب والحجر والجصّ والأقمشة التي تتناغم مع مرور الوقت.", topics: ["لوحات الألوان الدافئة والباردة", "المواد والتشطيبات الطبيعية", "إعداد لوحة المواد", "التعامل مع المورّدين"] },
+    },
+    {
+      id: "space-planning", weeks: 3, start: "2027-04-19", fee: 250, seats: 12, photo: "long-living",
+      en: { title: "Space Planning & Layout", text: "Plan rooms that flow: furniture layouts, circulation and storage, drawn to scale and ready to build.", topics: ["Measuring and drawing to scale", "Circulation and zoning", "Furniture layouts that work", "Storage and built-in joinery"] },
+      ar: { title: "تخطيط المساحات والتوزيع", text: "خطّط غرفاً تنساب فيها الحركة: توزيع الأثاث والممرّات والتخزين، مرسومة بمقياس وجاهزة للتنفيذ.", topics: ["القياس والرسم بمقياس", "الحركة وتقسيم المناطق", "توزيع أثاث عملي", "التخزين والنجارة المدمجة"] },
+    },
+    {
+      id: "lighting", weeks: 2, start: "2027-05-17", fee: 200, seats: 10, photo: "dark-restaurant",
+      en: { title: "Lighting Design", text: "Light is the first material. Layer ambient, task and accent light to shape mood from morning to evening.", topics: ["Daylight and orientation", "Ambient, task and accent layers", "Choosing fittings and colour temperature", "A lighting plan, step by step"] },
+      ar: { title: "تصميم الإضاءة", text: "الضوء هو المادة الأولى. ادمج الإضاءة العامة والوظيفية والجمالية لتصنع الأجواء من الصباح حتى المساء.", topics: ["ضوء النهار والاتجاه", "طبقات الإضاءة العامة والوظيفية والجمالية", "اختيار الوحدات ودرجة حرارة اللون", "مخطط إضاءة خطوة بخطوة"] },
+    },
+    {
+      id: "visualisation", weeks: 4, start: "2027-06-07", fee: 350, seats: 10, photo: "oak-kitchen",
+      en: { title: "3D Visualisation", text: "Show clients the room before it exists: model it in SketchUp and present it with clear, realistic renders.", topics: ["SketchUp from first line to model", "Materials and lighting in 3D", "Realistic renders", "Presenting to a client"] },
+      ar: { title: "التصوّر ثلاثي الأبعاد", text: "أرِ العميل الغرفة قبل أن تُبنى: صمّمها على SketchUp واعرضها بصور واقعية وواضحة.", topics: ["SketchUp من الخط الأول إلى النموذج", "المواد والإضاءة ثلاثية الأبعاد", "صور واقعية", "العرض على العميل"] },
+    },
+  ],
+
+  // Every course above, taken in order, at one price.
+  package: {
+    fee: 1200, start: "2027-02-01", seats: 12, photo: "walnut-living",
+    en: { title: "The Complete Interior Design Programme", text: "All five courses, in order, with one group from the first lesson to a finished portfolio project reviewed by Mariam.", extras: ["A final portfolio project with personal review", "Studio visit and a live site visit", "Certificate from Mariam Hamdan Design Studio"] },
+    ar: { title: "البرنامج المتكامل للتصميم الداخلي", text: "الدورات الخمس بالترتيب، مع المجموعة نفسها من الدرس الأول حتى مشروع ختامي لملفّ أعمالك تراجعه مريم.", extras: ["مشروع ختامي لملفّ الأعمال مع مراجعة شخصية", "زيارة إلى الاستوديو وزيارة موقع قيد التنفيذ", "شهادة من استوديو مريم حمدان للتصميم"] },
+  },
+
+  // One-to-one lessons with Mariam.
+  private: {
+    feeHour: 60, photo: "ivory-living",
+    en: { title: "Private lessons with Mariam", text: "One-to-one, at your pace. Pick topics from any course, or bring your own home or project and learn by designing it together.", points: ["Online or at the studio in Tripoli", "Times that suit you, weekdays or Saturday", "Any topic from the courses, or your own project", "Single sessions or a set of lessons"] },
+    ar: { title: "دروس خاصة مع مريم", text: "دروس فردية وبالوتيرة التي تناسبك. اختر مواضيع من أي دورة، أو أحضر منزلك أو مشروعك وتعلّم بتصميمه معاً.", points: ["عبر الإنترنت أو في الاستوديو في طرابلس", "مواعيد تناسبك، خلال الأسبوع أو يوم السبت", "أي موضوع من الدورات، أو مشروعك الخاص", "جلسة واحدة أو مجموعة دروس"] },
+  },
+};
