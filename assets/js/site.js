@@ -363,76 +363,6 @@ function ribbon() {
   document.querySelector("[data-header]")?.before(r);
 }
 
-/* ---------- cursor: three material samples (amber, linen, walnut) for a mouse or trackpad ----------
-   They trail the pointer like a deck of samples, fan out over links and buttons, and become tall sample
-   cards with a "View" tag over photos you can open. Form fields keep the normal text cursor. */
-function swatchCursor() {
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const el = document.createElement("div");
-  el.className = "swatch-cursor"; el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<span class="sw sw3"></span><span class="sw sw2"></span><span class="sw sw1"></span><span class="sw-tag">${t("cursor.view")}</span>`;
-  document.body.append(el);
-  root.classList.add("has-swatch");
-  const tiles = [...el.querySelectorAll(".sw")].reverse(), tag = el.querySelector(".sw-tag");
-  const pos = tiles.map(() => [-100, -100]);
-  let mx = -100, my = -100, state = "", shown = false, running = false;
-  const LINK = "a, button, summary, label, select, [role='button'], [role='tab'], .rail";
-  const PHOTO = ".project, .g-media, .g-thumbs button, .viewer-thumbs button";
-  const TEXT = "input:not([type='radio']):not([type='checkbox']), textarea, [contenteditable], iframe";
-  const show = (on) => { if (on !== shown) { shown = on; el.classList.toggle("on", on); } };
-  addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    mx = e.clientX; my = e.clientY;
-    if (!shown && !running) pos.forEach((p) => { p[0] = mx; p[1] = my; });
-    const tg = e.target instanceof Element ? e.target : null;
-    if (tg?.closest(TEXT)) { show(false); return; }
-    show(true);
-    const s = tg?.closest(PHOTO) ? "photo" : tg?.closest(LINK) ? "link" : "";
-    if (s !== state) { state = s; el.classList.toggle("is-link", s === "link"); el.classList.toggle("is-photo", s === "photo"); }
-    if (!running) { running = true; requestAnimationFrame(frame); }
-  }, { passive: true });
-  document.addEventListener("mouseleave", () => show(false));
-  addEventListener("blur", () => show(false));
-  // remember where the pointer was, so the next page shows the swatches in the same spot at once
-  const save = () => { if (shown) try { sessionStorage.setItem("mh-cur", `${Math.round(mx)},${Math.round(my)}`); } catch {} };
-  addEventListener("pagehide", save);
-  addEventListener("pointerdown", save, { passive: true });
-  try {
-    const [x, y] = (sessionStorage.getItem("mh-cur") || "").split(",").map(Number);
-    sessionStorage.removeItem("mh-cur");
-    if (Number.isFinite(x) && Number.isFinite(y) && x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight) {
-      mx = x; my = y; pos.forEach((p) => { p[0] = x; p[1] = y; });
-      const tg = document.elementFromPoint(x, y);
-      if (!tg?.closest(TEXT)) {
-        state = tg?.closest(PHOTO) ? "photo" : tg?.closest(LINK) ? "link" : "";
-        el.classList.toggle("is-link", state === "link"); el.classList.toggle("is-photo", state === "photo");
-        el.style.transition = "none"; show(true); el.offsetWidth; el.style.transition = "";
-        running = true; requestAnimationFrame(frame);
-      }
-    }
-  } catch {}
-  // the project viewer sits above the page: the cursor moves into it while it is open
-  for (const d of document.querySelectorAll("dialog")) {
-    new MutationObserver(() => (d.open ? d : document.body).append(el)).observe(d, { attributes: true, attributeFilter: ["open"] });
-  }
-  const FAN = { link: [[18, 14, 0], [40, 14, 0], [62, 14, 0]], photo: [[-46, 0, -8], [0, 0, 0], [46, 0, 8]] };
-  const K = [.34, .2, .12];
-  function frame() {
-    const fan = FAN[state];
-    let moving = false;
-    tiles.forEach((tile, i) => {
-      const gx = fan ? mx + fan[i][0] : mx + i * 3, gy = fan ? my + fan[i][1] : my + i * 3;
-      const k = reduced ? 1 : K[i];
-      pos[i][0] += (gx - pos[i][0]) * k; pos[i][1] += (gy - pos[i][1]) * k;
-      if (Math.abs(gx - pos[i][0]) + Math.abs(gy - pos[i][1]) > .3) moving = true;
-      const rot = fan ? fan[i][2] : Math.max(-25, Math.min(25, (pos[i][0] - mx) * .35));
-      tile.style.transform = `translate3d(${pos[i][0]}px, ${pos[i][1]}px, 0) rotate(${rot}deg)`;
-    });
-    tag.style.transform = `translate3d(${pos[1][0]}px, ${pos[1][1] + 40}px, 0)`;
-    if (moving) requestAnimationFrame(frame); else running = false;
-  }
-}
-
 /* ---------- process steps: the one crossing the middle of the screen lights up ---------- */
 function steps() {
   const items = document.querySelectorAll(".steps li");
@@ -529,7 +459,6 @@ runLoader();
 offline();
 rail();
 steps();
-swatchCursor();
 root.classList.add("i18n-ready");
 
 // Floating WhatsApp button: bottom right; drag it to any corner (remembered on this device).

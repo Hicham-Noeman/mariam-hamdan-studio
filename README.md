@@ -53,8 +53,6 @@ While `calendarUrl` is empty, the booking card shows a short request form (sent 
 ## Footer
 Phone, email and the studio's address (with a map link), and round buttons for WhatsApp, Instagram, Facebook, LinkedIn and the map. On phones it shows only the buttons and those three lines. The address and map link are `address` and `mapUrl` in `config.js`. The icons are Font Awesome Free (CC BY 4.0) in `assets/icons/social/`.
 
-## Cursor
-On laptops and PCs the pointer is three small material samples in the studio colours (amber, linen, walnut) that trail it like a deck of samples (`swatchCursor()` in `site.js`). They fan out over links and buttons and become tall sample cards with a "View" tag over photos that open. Form fields keep the normal text cursor; phones and tablets keep normal touch.
 
 ## Scrollbar
 The browser's scrollbar is hidden. On laptops and PCs (a mouse or trackpad, 1025 px and wider) a slim amber rail on the right shows the position: drag it, or click the track to glide there. Phones and tablets show no bar.

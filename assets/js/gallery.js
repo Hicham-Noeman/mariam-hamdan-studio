@@ -17,7 +17,6 @@ function chapter(p, i) {
   return `<article class="g-item${i % 2 ? " g-flip" : ""}" data-project-item="${esc(p.id)}" data-loc="${esc(p.location)}">
     <button type="button" class="g-media" data-open="${esc(p.id)}" aria-label="${esc(t("gallery.view") + ": " + x.title)}">
       <span class="g-frame mask-img">${cover ? `<img data-parallax="0.06" src="${esc(srcSm(cover))}" srcset="${esc(srcSm(cover))} 800w, ${esc(src(cover))} 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="${esc(x.title)}" loading="lazy">` : ""}</span>
-      <span class="g-cursor" aria-hidden="true">${t("gallery.view.short")}</span>
     </button>
     <div class="g-info">
       <span class="g-num ltr" aria-hidden="true">${n(i + 1, 2)}</span>
@@ -32,14 +31,6 @@ function chapter(p, i) {
 }
 grid.innerHTML = PROJECTS.map(chapter).join("");
 
-// the "View" bubble follows the pointer over a photo (mouse only)
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  grid.addEventListener("pointermove", (e) => {
-    const m = e.target.closest(".g-media"); if (!m) return;
-    const r = m.getBoundingClientRect();
-    m.style.setProperty("--cx", e.clientX - r.left + "px"); m.style.setProperty("--cy", e.clientY - r.top + "px");
-  });
-}
 
 const filters = [["all", t("gallery.all"), PROJECTS.length], ...Object.keys(SITE.locations).map((k) => [slugFor(k), placeName(k, true), PROJECTS.filter((p) => p.location === k).length])];
 tabs.insertAdjacentHTML("beforeend", filters.map(([key, label, count]) => `<button type="button" role="tab" data-filter="${key}">${esc(label)}<span class="count">${n(count)}</span></button>`).join(""));

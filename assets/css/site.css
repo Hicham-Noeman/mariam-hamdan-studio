@@ -596,11 +596,6 @@ html[lang="ar"] .tabs button { font-family: var(--ar-body); letter-spacing: 0; f
 .g-frame { display: block; aspect-ratio: 4 / 3.1; overflow: hidden; border-radius: 4px; background: var(--walnut); }
 .g-frame img { width: 100%; height: 100%; object-fit: cover; }
 .g-media:hover .g-frame.in img { transform: scale(1.13) translateY(var(--py, 0)); }
-.g-cursor { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--amber); color: var(--espresso); font: 400 .72rem/1 var(--body); letter-spacing: .24em; text-transform: uppercase; pointer-events: none;
-  scale: 0; transition: scale .45s var(--ease); }
-html[lang="ar"] .g-cursor { font: 400 .95rem/1 var(--ar-body); letter-spacing: 0; }
-.g-media:hover .g-cursor, .g-media:focus-visible .g-cursor { scale: 1; }
 .g-info { position: relative; }
 .g-num { display: block; font: italic 300 clamp(4.5rem, 9vw, 8rem)/.8 var(--display); color: transparent; -webkit-text-stroke: 1px var(--amber); margin-bottom: 1.5rem; font-variant-numeric: lining-nums; }
 .g-info h2 { font-size: clamp(2.4rem, 4vw, 3.8rem); }
@@ -614,7 +609,6 @@ html[lang="ar"] .g-cursor { font: 400 .95rem/1 var(--ar-body); letter-spacing: 0
   .g-item { grid-template-columns: 1fr; gap: 1.75rem; }
   .g-flip { grid-template-columns: 1fr; } .g-flip .g-media { order: 0; }
   .g-num { font-size: 3.4rem; margin-bottom: 1rem; }
-  .g-cursor { display: none; }
 }
 .projects-empty { padding: 3rem 0; color: var(--taupe); }
 
@@ -625,7 +619,6 @@ dialog.viewer[open] .viewer-grid { animation: viewer-in .7s var(--ease-io); }
 dialog.viewer.closing .viewer-grid, dialog.viewer.closing .viewer-close { animation: viewer-out .3s ease forwards; }
 dialog.viewer[open] .viewer-close { animation: viewer-fade .5s .35s ease both; }
 @keyframes viewer-fade { from { opacity: 0; } }
-html.has-swatch dialog::backdrop { cursor: none; }
 @keyframes viewer-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes viewer-out { to { opacity: 0; } }
 .viewer-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); height: 100%; background: var(--espresso); }
@@ -906,24 +899,6 @@ html[lang="ar"] .days small { letter-spacing: 0; font-size: .72rem; }
   .choice label > span { grid-template-columns: 1fr; grid-template-areas: "i" "b" "s"; justify-items: start; row-gap: .35rem; }
 }
 @media (max-width: 360px) { .form-foot .btn { letter-spacing: .03em; padding: 0 .8rem; } }
-
-/* ---------- cursor: material samples (site.js), only with a mouse or trackpad ---------- */
-html.has-swatch, html.has-swatch * { cursor: none !important; }
-html.has-swatch :is(input:not([type="radio"]):not([type="checkbox"]), textarea, [contenteditable]) { cursor: text !important; }
-html.has-swatch iframe { cursor: auto !important; }
-html.has-swatch .g-cursor, html.has-swatch .project .veil-cta { display: none; }
-.swatch-cursor { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
-.swatch-cursor.on { opacity: 1; }
-.swatch-cursor .sw { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(243, 231, 211, .6), 0 6px 14px -6px rgba(20, 10, 4, .5);
-  transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), border-radius .45s var(--ease); will-change: transform; }
-.swatch-cursor .sw1 { background: var(--amber); z-index: 3; }
-.swatch-cursor .sw2 { background: var(--linen); z-index: 2; }
-.swatch-cursor .sw3 { background: var(--walnut); z-index: 1; }
-.swatch-cursor.is-link .sw { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
-.swatch-cursor.is-photo .sw { width: 40px; height: 52px; margin: -26px 0 0 -20px; border-radius: 2px; }
-.swatch-cursor .sw-tag { position: fixed; left: 0; top: 0; margin-left: -1.6rem; font: 400 .58rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--espresso); background: var(--ivory); padding: .45rem .65rem; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .3s ease; box-shadow: 0 4px 12px -6px rgba(20, 10, 4, .5); }
-html[lang="ar"] .swatch-cursor .sw-tag { font-family: var(--ar-body); letter-spacing: 0; font-size: .72rem; }
-.swatch-cursor.is-photo .sw-tag { opacity: 1; }
 
 /* ---------- scrollbar: the browser's own is hidden; laptops and PCs get a slim amber rail (site.js) ---------- */
 html { scrollbar-width: none; }

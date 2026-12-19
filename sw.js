@@ -5,7 +5,7 @@
 // - Photos, icons and fonts are then served from the device; pages, styles and scripts are refreshed
 //   from the server when there is a connection and served from the device when there is none.
 // After replacing photos or icons under the same names, raise VERSION so visitors get the new files.
-const VERSION = "v9";
+const VERSION = "v10";
 const STATIC = `mh-static-${VERSION}`;
 const MEDIA = `mh-media-${VERSION}`;
 const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
