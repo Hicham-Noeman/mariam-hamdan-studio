@@ -166,7 +166,7 @@ html[dir="rtl"] :is(a, button):hover .arrow { transform: scaleX(-1) translateX(4
 .site-header.scrolled { background: rgba(42, 23, 12, .88); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-color: var(--hair-dark); }
 .site-header .container { height: var(--header-h); display: flex; align-items: center; gap: 2rem; }
 .brand { display: flex; align-items: center; flex: none; position: relative; z-index: 2; }
-.brand img { height: 46px; width: auto; }
+.brand img { height: 60px; width: auto; }
 .nav { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); margin-inline-start: auto; }
 .nav a { font: 400 .74rem/1 var(--body); letter-spacing: .26em; text-transform: uppercase; text-decoration: none; padding: .6rem 0; position: relative; opacity: .8; transition: opacity .3s; }
 .nav-num { display: none; }
@@ -191,9 +191,9 @@ html.sweep-out .lang-toggle button { color: var(--linen); }
 .nav .nav-cta { display: none; }
 /* a blurred or moved header would trap the fixed mobile menu inside it */
 body.menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; background: var(--espresso); }
-@media (max-width: 1120px) { /* below this width the six menu items no longer fit, so the phone menu takes over */
+@media (max-width: 1200px) { /* below this width the logo and six menu items no longer fit, so the phone menu takes over */
   :root { --header-h: 70px; }
-  .brand img { height: 38px; }
+  .brand img { height: 46px; }
   .header-actions .btn { display: none; }
   .header-actions { margin-inline-start: auto; }
   .menu-toggle { display: block; }
